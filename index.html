@@ -1,0 +1,1510 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Samuel Castillo - Software Developer & Hospitality Professional</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx="50%" cy="0%" r="100%"><stop offset="0%" style="stop-color:rgb(255,255,255);stop-opacity:0.1" /><stop offset="100%" style="stop-color:rgb(255,255,255);stop-opacity:0" /></radialGradient></defs><rect width="100" height="20" fill="url(%23a)" /></svg>');
+            opacity: 0.5;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: #fff;
+            padding: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .tagline {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            padding: 0 2rem;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            color: #2c3e50;
+            border-bottom-color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .nav-tab:hover {
+            color: #2c3e50;
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .content {
+            padding: 0;
+        }
+
+        .section {
+            display: none;
+            padding: 3rem;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            border-radius: 2px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background: #fff;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            color: #3498db;
+            margin-right: 1rem;
+            width: 20px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .highlight {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .experience-timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #3498db, #2c3e50);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 80px;
+        }
+
+        .timeline-date {
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #3498db;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 8px;
+            width: 25px;
+            height: 25px;
+            background: #fff;
+            border: 4px solid #3498db;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .company {
+            color: #3498db;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-category h3 i {
+            color: #3498db;
+            margin-right: 0.5rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .language-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .language-card i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .language-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .language-level {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tech {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-description {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: #2c3e50;
+        }
+
+        .project-link i {
+            margin-right: 0.5rem;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 0.5rem;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .download-btn i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .certification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .certification-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .certification-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .cert-title {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-institution {
+            color: #3498db;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                border-radius: 10px;
+            }
+
+            .header {
+                padding: 2rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-tabs {
+                padding: 0 1rem;
+            }
+
+            .nav-tab {
+                padding: 1rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline-item {
+                padding-left: 60px;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .certification-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="profile-img">
+                <img src="foto.jpg.jpg" alt="Carlos Castillo">
+            </div>
+            <h1>Carlos Samuel Castillo</h1>
+            <div class="subtitle">Software Developer & Hospitality Professional</div>
+            <div class="tagline">Fusionando la innovación tecnológica con la excelencia en servicio al cliente para crear experiencias digitales extraordinarias</div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('about')">
+                <i class="fas fa-user"></i> Sobre Mí
+            </button>
+            <button class="nav-tab" onclick="showSection('experience')">
+                <i class="fas fa-briefcase"></i> Experiencia
+            </button>
+            <button class="nav-tab" onclick="showSection('skills')">
+                <i class="fas fa-code"></i> Habilidades
+            </button>
+            <button class="nav-tab" onclick="showSection('languages')">
+                <i class="fas fa-globe"></i> Idiomas
+            </button>
+            <button class="nav-tab" onclick="showSection('projects')">
+                <i class="fas fa-laptop-code"></i> Proyectos
+            </button>
+            <button class="nav-tab" onclick="showSection('certifications')">
+                <i class="fas fa-certificate"></i> Certificaciones
+            </button>
+            <button class="nav-tab" onclick="showSection('download')">
+                <i class="fas fa-download"></i> Descargar CV
+            </button>
+        </nav>
+
+        <div class="content">
+            <!-- Sobre Mí -->
+            <section class="section active" id="about">
+                <h2>Sobre Mí</h2>
+                <div class="about-grid">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>(829) 975-0932</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>carlossamuelcastillo6@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Higüey, La Altagracia, RD</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-id-card"></i>
+                            <span>402-1312602-8</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <span>github.com/samiccxxs</span>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <p>Soy <span class="highlight">Carlos Samuel Castillo</span>, un joven profesional de 20 años que representa la nueva generación de talentos dominicanos. Como estudiante de 5to cuatrimestre de <span class="highlight">Desarrollo de Software en ITLA</span>, combino una sólida formación técnica con experiencia práctica en el sector hotelero de lujo.</p>
+                        
+                        <p>Mi trayectoria única me ha permitido desarrollar una <span class="highlight">perspectiva integral del mercado laboral</span>, fusionando competencias tecnológicas avanzadas con habilidades de servicio al cliente de clase mundial, adquiridas trabajando como Lead Concierge en exclusivos condominios de Cap Cana.</p>
+
+                        <p>Domino <span class="highlight">tres idiomas</span> (español nativo, inglés avanzado, francés A2), lo que me posiciona como un candidato ideal para empresas con proyección internacional. Mi capacidad para crear soluciones tecnológicas mientras mantengo un enfoque centrado en la experiencia del usuario me convierte en un activo valioso para cualquier organización.</p>
+
+                        <p><strong>Objetivo Profesional:</strong> Integrarme a un equipo dinámico donde pueda aplicar mi expertise técnico y habilidades interpersonales para desarrollar soluciones innovadoras que impulsen el crecimiento empresarial y la satisfacción del cliente, mientras continúo mi crecimiento profesional en el ecosistema tecnológico.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experiencia -->
+            <section class="section" id="experience">
+                <h2>Experiencia Profesional</h2>
+                <div class="experience-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024</div>
+                        <div class="timeline-content">
+                            <div class="job-title">Lead Concierge</div>
+                            <div class="company">Cap Cana - Condominios Aqua Marina & Fundadores</div>
+                            <p>Brindé atención exclusiva a huéspedes de alto nivel, asegurando experiencias personalizadas y de lujo. Coordiné reservas, traslados y eventos especiales, garantizando un servicio excepcional que superaba constantemente las expectativas. Mi capacidad de resolución de problemas y trato profesional contribuyeron significativamente a la satisfacción y fidelización de los clientes VIP.</p>
+                            <p><strong>Logros destacados:</strong> Manejo de clientes internacionales, coordinación de servicios premium, y mantenimiento de estándares de excelencia en uno de los destinos turísticos más exclusivos del Caribe.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024</div>
+                        <div class="timeline-content">
+                            <div class="job-title">Freelancer - Desarrollador & Asistente Virtual</div>
+                            <div class="company">Proyectos Independientes</div>
+                            <p>He trabajado como asistente virtual y redactor freelance, gestionando agendas ejecutivas, comunicación multiidioma con clientes internacionales y creación de contenido técnico en español e inglés. Destaco por mi organización meticulosa, adaptabilidad a diferentes sectores y capacidad para cumplir plazos estrictos, ofreciendo siempre soluciones personalizadas y manteniendo una comunicación clara y profesional.</p>
+                            <p><strong>Especialidades:</strong> Desarrollo web, gestión de proyectos, comunicación corporativa, y soporte técnico remoto.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023</div>
+                        <div class="timeline-content">
+                            <div class="job-title">Docente Suplente</div>
+                            <div class="company">Centro Educativo Local</div>
+                            <p>Ejercí como docente suplente durante varios meses, impartiendo docencia a niveles iniciales con enfoque en tecnología y desarrollo personal. Esta experiencia fortaleció mis habilidades de comunicación, liderazgo y capacidad para transmitir conocimientos complejos de manera accesible, logrando resultados satisfactorios y eficientes para los estudiantes.</p>
+                            <p><strong>Impacto:</strong> Desarrollo de metodologías didácticas innovadoras y mejora del rendimiento académico estudiantil.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023</div>
+                        <div class="timeline-content">
+                            <div class="job-title">Customer Service Representative</div>
+                            <div class="company">Empresa de Servicios</div>
+                            <p>Completé exitosamente un período de prácticamente un año de experiencia en servicio al cliente, donde fui reconocido como un ejemplar excepcional. Mi dedicación, profesionalismo y resultados consistentes fueron recompensados por la organización, estableciendo las bases de mi carrera en atención al cliente de alta calidad.</p>
+                            <p><strong>Reconocimientos:</strong> Empleado destacado por excelencia en servicio y resolución efectiva de situaciones complejas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habilidades -->
+            <section class="section" id="skills">
+                <h2>Habilidades Técnicas y Profesionales</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3><i class="fas fa-code"></i> Desarrollo Backend</h3>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Java</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>C#</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Python</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Spring Boot</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>PHP</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-database"></i> Bases de Datos</h3>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>SQL Server</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>MySQL</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>PostgreSQL</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-laptop-code"></i> Frontend & Web</h3>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>HTML/CSS</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>JavaScript</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Bootstrap</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-tools"></i> Herramientas & Tecnologías</h3>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Git/GitHub</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Visual Studio</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Adobe Suite</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Microsoft Office</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-hotel"></i> Habilidades Hoteleras</h3>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Servicio VIP</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Gestión de Huéspedes</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Resolución de Problemas</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Coordinación de Eventos</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-users"></i> Habilidades Blandas</h3>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Liderazgo</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Comunicación</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Trabajo en Equipo</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Pensamiento Estratégico</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Idiomas -->
+            <section class="section" id="languages">
+                <h2>Competencias Lingüísticas</h2>
+                <div class="languages-grid">
+                    <div class="language-card">
+                        <i class="fas fa-flag"></i>
+                        <h3>Español</h3>
+                        <div class="language-level">Nativo</div>
+                        <p>Lengua materna con dominio completo en comunicación oral, escrita y técnica.</p>
+                    </div>
+                    <div class="language-card">
+                        <i class="fas fa-flag"></i>
+                        <h3>Inglés</h3>
+                        <div class="language-level">Avanzado (C1/C2)</div>
+                        <p>Certificado por CEFO (2021-2025). Fluidez en conversación, escritura técnica y presentaciones profesionales.</p>
+                    </div>
+                    <div class="language-card">
+                        <i class="fas fa-flag"></i>
+                        <h3>Francés</h3>
+                        <div class="language-level">Intermedio (A2)</div>
+                        <p>En proceso de aprendizaje. Capacidad para comunicación básica y comprensión de textos sencillos.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; text-align: center; color: #6c757d;">
+                    <p><i class="fas fa-globe"></i> Mi capacidad multilingüe me permite trabajar efectivamente en entornos internacionales y servir a clientes de diferentes nacionalidades, especialmente valioso en el sector turístico y tecnológico global.</p>
+                </div>
+            </section>
+
+            <!-- Proyectos -->
+            <section class="section" id="projects">
+                <h2>Proyectos Destacados</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">Sistema de Login Avanzado</div>
+                            <div class="project-tech">Java | MySQL | Swing</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-description">
+                                Sistema de autenticación robusto con interfaz gráfica, implementando mejores prácticas de seguridad, validación de datos y gestión de sesiones de usuario.
+                            </div>
+                            <a href="https://github.com/samiccxxs/sistema-login-java" class="project-link">
+                                <i class="fab fa-github"></i> Ver en GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">Página Web Corporativa</div>
+                            <div class="project-tech">PHP | HTML/CSS | JavaScript</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-description">
+                                Desarrollo de sitio web responsivo para empresa, incluyendo sistema de contacto, galería interactiva y optimización SEO para mejorar la presencia digital.
+                            </div>
+                            <a href="https://github.com/samiccxxs/webPage" class="project-link">
+                                <i class="fab fa-github"></i> Ver en GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">Sistema de Pagos</div>
+                            <div class="project-tech">C# | .NET | SQL Server</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-description">
+                                Aplicación de consola para gestión de pagos de empleados, implementando cálculos automatizados, reportes detallados y almacenamiento seguro de datos.
+                            </div>
+                            <a href="https://github.com/samiccxxs/paymentSystem" class="project-link">
+                                <i class="fab fa-github"></i> Ver en GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">Construction Manager</div>
+                            <div class="project-tech">Desarrollo en Progreso</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-description">
+                                Sistema integral para gestión de proyectos de construcción, incluyendo seguimiento de recursos, cronogramas y control de calidad.
+                            </div>
+                            <a href="https://github.com/samiccxxs/construction-manager" class="project-link">
+                                <i class="fab fa-github"></i> Ver en GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">Sistema de Registro Barbie</div>
+                            <div class="project-tech">PHP | MySQL | Bootstrap</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-description">
+                                Aplicación web para registro y gestión de personas, con interfaz amigable, validación de formularios y panel administrativo completo.
+                            </div>
+                            <a href="https://github.com/samiccxxs/Barbie_system" class="project-link">
+                                <i class="fab fa-github"></i> Ver en GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificaciones -->
+            <section class="section" id="certifications">
+                <h2>Educación y Certificaciones</h2>
+                <div class="certification-grid">
+                    <div class="certification-card">
+                        <div class="cert-title">Desarrollo de Software</div>
+                        <div class="cert-institution">Instituto Tecnológico de las Américas (ITLA)</div>
+                        <div class="cert-date">2024 - Actualidad (5to Cuatrimestre)</div>
+                        <p>Programa integral de desarrollo de software con enfoque en desarrollo backend, arquitectura de sistemas y mejores prácticas de programación.</p>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="cert-title">Inglés Superior</div>
+                        <div class="cert-institution">Centro de Estudios Formación & Orientación (CEFO)</div>
+                        <div class="cert-date">2021 - 2025</div>
+                        <p>Certificación completa en inglés avanzado, con énfasis en comunicación empresarial y técnica.</p>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="cert-title">Francés Intermedio</div>
+                        <div class="cert-institution">Adobe - Programa de Aprendizaje</div>
+                        <div class="cert-date">2025 - Actualidad</div>
+                        <p>Programa de francés A2 con enfoque en comunicación internacional y competencias culturales.</p>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="cert-title">IT Essentials: PC Hardware and Software</div>
+                        <div class="cert-institution">Instituto Tecnológico de las Américas</div>
+                        <div class="cert-date">2024</div>
+                        <p>Certificación en fundamentos de hardware y software, troubleshooting y mantenimiento de sistemas.</p>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="cert-title">Competencias Adobe</div>
+                        <div class="cert-institution">Adobe Certified</div>
+                        <div class="cert-date">2024 - Actualidad</div>
+                        <p>Certificaciones en herramientas de diseño y multimedia de Adobe Creative Suite.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Descargar CV -->
+            <section class="section" id="download">
+                <h2>Descargar Currículum</h2>
+                <div class="download-section">
+                    <h3>Obtén mi CV en formato PDF</h3>
+                    <p>Descarga una versión completa y profesional de mi currículum optimizada para sistemas de selección automatizados (ATS) y recursos humanos.</p>
+                    
+                    <div style="margin: 2rem 0;">
+                        <button class="download-btn" onclick="downloadPDF()">
+                            <i class="fas fa-file-pdf"></i>
+                            Descargar CV Completo
+                        </button>
+                        
+                        <button class="download-btn" onclick="downloadTechCV()">
+                            <i class="fas fa-code"></i>
+                            CV Enfoque Tecnológico
+                        </button>
+                        
+                        <button class="download-btn" onclick="downloadHospitalityCV()">
+                            <i class="fas fa-hotel"></i>
+                            CV Enfoque Hotelero
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; color: #6c757d;">
+                        <p><i class="fas fa-info-circle"></i> Los CVs están optimizados para diferentes sectores y incluyen palabras clave relevantes para sistemas ATS.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+
+            if (sectionId === 'skills') {
+                setTimeout(animateSkillBars, 300);
+            }
+        }
+
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        }
+
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Encabezado con el mismo color del CV hotelero
+            doc.setFillColor(133, 146, 158);
+            doc.rect(0, 0, 210, 45, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.setFont("helvetica", "bold");
+            doc.text("CARLOS SAMUEL CASTILLO CASTILLO", 20, 25);
+            
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "normal");
+            doc.text("Software Developer & Hospitality Professional", 20, 35);
+            
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            doc.setFillColor(245, 246, 247);
+            doc.rect(0, 45, 210, 25, 'F');
+            
+            doc.text("Teléfono: (829) 975-0932", 20, 55);
+            doc.text("Email: carlossamuelcastillo6@gmail.com", 20, 65);
+            doc.text("Ubicación: Higüey, La Altagracia, República Dominicana", 115, 55);
+            doc.text("GitHub: github.com/samiccxxs", 115, 65);
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("PERFIL PROFESIONAL", 20, 85);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            const profileText = doc.splitTextToSize("Joven profesional de 20 años que fusiona innovación tecnológica con excelencia en servicio al cliente. Estudiante de 5to cuatrimestre de Desarrollo de Software en ITLA, con experiencia práctica como Lead Concierge en condominios de lujo en Cap Cana. Trilingüe con sólidas competencias técnicas y habilidades interpersonales excepcionales.", 170);
+            doc.text(profileText, 20, 95);
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("EXPERIENCIA PROFESIONAL", 20, 125);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            doc.setFont("helvetica", "bold");
+            doc.text("Lead Concierge | Cap Cana", 20, 140);
+            doc.setFont("helvetica", "normal");
+            doc.text("2024", 170, 140);
+            doc.text("Atención exclusiva a huéspedes VIP asegurando experiencias personalizadas", 20, 150);
+            doc.text("Coordinación de reservas, traslados y eventos especiales", 20, 160);
+            
+            doc.setFont("helvetica", "bold");
+            doc.text("Freelancer - Desarrollador & Asistente Virtual", 20, 175);
+            doc.setFont("helvetica", "normal");
+            doc.text("2024", 170, 175);
+            doc.text("Desarrollo de soluciones web y gestión de proyectos remotos", 20, 185);
+            
+            doc.addPage();
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("HABILIDADES TÉCNICAS", 20, 30);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            doc.text("Lenguajes de Programación:", 20, 45);
+            doc.text("• Java (85%)", 25, 55);
+            doc.text("• C# (80%)", 25, 65);
+            doc.text("• Python (75%)", 25, 75);
+            doc.text("• PHP (75%)", 25, 85);
+            doc.text("• JavaScript (80%)", 25, 95);
+            
+            doc.text("Frameworks:", 20, 105);
+            doc.text("• Spring Boot (70%)", 25, 115);
+            doc.text("• Bootstrap (85%)", 25, 125);
+            
+            doc.text("Bases de Datos:", 20, 135);
+            doc.text("• SQL Server (85%)", 25, 145);
+            doc.text("• MySQL (80%)", 25, 155);
+            doc.text("• PostgreSQL (75%)", 25, 165);
+            
+            doc.text("Herramientas:", 20, 175);
+            doc.text("• Git/GitHub (85%)", 25, 185);
+            doc.text("• Visual Studio (90%)", 25, 195);
+            doc.text("• Adobe Suite (70%)", 25, 205);
+            doc.text("• Microsoft Office (95%)", 25, 215);
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("IDIOMAS", 20, 235);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            doc.text("Español: Nativo", 20, 245);
+            doc.text("Inglés: Avanzado (C1) - Certificado CEFO", 20, 255);
+            doc.text("Francés: Intermedio (A2) - En progreso Adobe", 20, 265);
+            
+            doc.addPage();
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("EDUCACIÓN Y CERTIFICACIONES", 20, 30);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            doc.text("Desarrollo de Software - ITLA (2023-Actualidad)", 20, 45);
+            doc.text("Inglés Superior - CEFO (2021-2025)", 20, 55);
+            doc.text("IT Essentials: PC Hardware and Software - ITLA (2024)", 20, 65);
+            doc.text("Certificaciones Adobe - En progreso (2024-Actualidad)", 20, 75);
+            
+            doc.save("Carlos_Castillo_CV_Completo.pdf");
+        }
+
+        function downloadTechCV() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Encabezado con el mismo color del CV hotelero
+            doc.setFillColor(133, 146, 158);
+            doc.rect(0, 0, 210, 45, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.setFont("helvetica", "bold");
+            doc.text("CARLOS SAMUEL CASTILLO", 20, 25);
+            
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "normal");
+            doc.text("Software Developer | Backend Specialist", 20, 35);
+            
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            doc.setFillColor(245, 246, 247);
+            doc.rect(0, 45, 210, 25, 'F');
+            
+            doc.text("Teléfono: (829) 975-0932", 20, 55);
+            doc.text("Email: carlossamuelcastillo6@gmail.com", 20, 65);
+            doc.text("GitHub: github.com/samiccxxs", 115, 55);
+            doc.text("Ubicación: Higüey, República Dominicana", 115, 65);
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("PERFIL TÉCNICO", 20, 85);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            const profileText = doc.splitTextToSize("Desarrollador de software en formación con sólida experiencia en tecnologías backend. Estudiante de 5to cuatrimestre en ITLA con dominio de Java, C#, Python y bases de datos. Experiencia práctica en desarrollo web, sistemas de autenticación y arquitectura de software.", 170);
+            doc.text(profileText, 20, 95);
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("STACK TECNOLÓGICO", 20, 120);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            doc.text("Backend:", 20, 135);
+            doc.text("• Java (85%)", 25, 145);
+            doc.text("• C# (80%)", 25, 155);
+            doc.text("• Python (75%)", 25, 165);
+            doc.text("• Spring Boot (70%)", 25, 175);
+            doc.text("• PHP (75%)", 25, 185);
+            
+            doc.text("Frontend:", 20, 195);
+            doc.text("• HTML/CSS (90%)", 25, 205);
+            doc.text("• JavaScript (80%)", 25, 215);
+            doc.text("• Bootstrap (85%)", 25, 225);
+            
+            doc.text("Bases de Datos:", 20, 235);
+            doc.text("• SQL Server (85%)", 25, 245);
+            doc.text("• MySQL (80%)", 25, 255);
+            doc.text("• PostgreSQL (75%)", 25, 265);
+            
+            doc.addPage();
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("HERRAMIENTAS", 20, 30);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            doc.text("• Git/GitHub (85%)", 25, 40);
+            doc.text("• Visual Studio (90%)", 25, 50);
+            doc.text("• IntelliJ (80%)", 25, 60);
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("PROYECTOS DESTACADOS", 20, 80);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            doc.setFont("helvetica", "bold");
+            doc.text("Sistema de Login Avanzado (Java)", 20, 95);
+            doc.setFont("helvetica", "normal");
+            doc.text("Autenticación robusta con interfaz gráfica Swing", 20, 105);
+            doc.text("Implementación de mejores prácticas de seguridad", 20, 115);
+            
+            doc.setFont("helvetica", "bold");
+            doc.text("Sistema de Pagos (C# .NET)", 20, 130);
+            doc.setFont("helvetica", "normal");
+            doc.text("Gestión automatizada de pagos de empleados", 20, 140);
+            doc.text("Integración con SQL Server y reportes detallados", 20, 150);
+            
+            doc.save("Carlos_Castillo_CV_Tecnologia.pdf");
+        }
+
+        function downloadHospitalityCV() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Encabezado elegante para sector de lujo
+            doc.setFillColor(133, 146, 158);
+            doc.rect(0, 0, 210, 45, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(24);
+            doc.setFont("helvetica", "bold");
+            doc.text("CARLOS SAMUEL CASTILLO", 20, 25);
+            
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "normal");
+            doc.text("Luxury Service Excellence | VIP Guest Experience Specialist", 20, 35);
+            
+            // Información de contacto elegante
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            doc.setFillColor(245, 246, 247);
+            doc.rect(0, 45, 210, 25, 'F');
+            
+            doc.text("📞 (829) 975-0932", 20, 55);
+            doc.text("✉️ carlossamuelcastillo6@gmail.com", 20, 62);
+            doc.text("📍 Higüey, La Altagracia, República Dominicana", 115, 55);
+            doc.text("🌐 Trilingüe: Español, Inglés (C1/C2), Francés (A2)", 115, 62);
+            
+            // Perfil profesional de lujo
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(133, 146, 158);
+            doc.text("PERFIL PROFESIONAL", 20, 85);
+            
+            doc.setTextColor(0, 0, 0);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            
+            const profileText = doc.splitTextToSize("Especialista en experiencias de lujo con experiencia comprobada en servicio VIP y gestión de huéspedes de alto perfil en destinos exclusivos del Caribe. Lead Concierge en prestigiosos condominios de Cap Cana con expertise en coordinación de eventos exclusivos, resolución de situaciones complejas y atención personalizada de clase mundial. Profesional trilingüe con sólidas competencias tecnológicas aplicadas al sector hotelero y turístico de lujo.", 170);
+            doc.text(profileText, 20, 95);
+            
+            // Experiencia en hospitalidad de lujo
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(133, 146, 158);
+            doc.text("EXPERIENCIA EN HOSPITALIDAD DE LUJO", 20, 130);
+            doc.setTextColor(0, 0, 0);
+            
+            let yPos = 145;
+            
+            // Lead Concierge - Cap Cana
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("Lead Concierge", 20, yPos);
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(133, 146, 158);
+            doc.text("Cap Cana - Condominios Aqua Marina & Fundadores | 2024", 20, yPos + 7);
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            yPos += 17;
+            
+            doc.text("• Servicio exclusivo a huéspedes VIP en uno de los destinos más prestigiosos del Caribe", 25, yPos);
+            doc.text("• Coordinación de experiencias personalizadas: reservas gastronómicas, excursiones premium", 25, yPos + 7);
+            doc.text("• Gestión de servicios de concierge de lujo: traslados privados, eventos especiales", 25, yPos + 14);
+            doc.text("• Resolución proactiva de situaciones complejas manteniendo estándares de excelencia", 25, yPos + 21);
+            doc.text("• Comunicación multiidioma con clientela internacional de alto nivel", 25, yPos + 28);
+            yPos += 45;
+            
+            // Customer Service Excellence
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("Customer Service Excellence Representative", 20, yPos);
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(133, 146, 158);
+            doc.text("Empresa de Servicios Premium | 2023", 20, yPos + 7);
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            yPos += 17;
+            
+            doc.text("• Reconocido como empleado ejemplar por excelencia en atención al cliente", 25, yPos);
+            doc.text("• Manejo especializado de clientes VIP y situaciones de alta complejidad", 25, yPos + 7);
+            doc.text("• Implementación de protocolos de servicio premium y seguimiento personalizado", 25, yPos + 14);
+            yPos += 35;
+            
+            // Experiencia complementaria
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("Docente & Freelancer Especializado", 20, yPos);
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(133, 146, 158);
+            doc.text("Proyectos Educativos y Consultoría | 2023-2024", 20, yPos + 7);
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            yPos += 17;
+            
+            doc.text("• Desarrollo de metodologías de enseñanza innovadoras y comunicación efectiva", 25, yPos);
+            doc.text("• Gestión de proyectos internacionales como asistente virtual especializado", 25, yPos + 7);
+            
+            // Nueva página
+            doc.addPage();
+            
+            // Competencias especializadas
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(133, 146, 158);
+            doc.text("COMPETENCIAS ESPECIALIZADAS EN LUJO", 20, 30);
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            
+            yPos = 50;
+            
+            // Servicio VIP
+            doc.setFont("helvetica", "bold");
+            doc.text("Servicio VIP y Gestión de Huéspedes Premium:", 20, yPos);
+            doc.setFont("helvetica", "normal");
+            doc.text("• Atención personalizada a clientela de alto nivel y celebridades", 25, yPos + 7);
+            doc.text("• Protocolo de servicio en resorts 5 estrellas y destinos exclusivos", 25, yPos + 14);
+            doc.text("• Gestión de expectativas y superación de estándares de lujo", 25, yPos + 21);
+            yPos += 35;
+            
+            // Coordinación de eventos
+            doc.setFont("helvetica", "bold");
+            doc.text("Coordinación de Eventos y Experiencias Exclusivas:", 20, yPos);
+            doc.setFont("helvetica", "normal");
+            doc.text("• Organización de cenas privadas, celebraciones y eventos corporativos", 25, yPos + 7);
+            doc.text("• Coordinación con proveedores premium y servicios de alto nivel", 25, yPos + 14);
+            doc.text("• Gestión de logística compleja para experiencias personalizadas", 25, yPos + 21);
+            yPos += 35;
+            
+            // Comunicación internacional
+            doc.setFont("helvetica", "bold");
+            doc.text("Comunicación Internacional y Cultural:", 20, yPos);
+            doc.setFont("helvetica", "normal");
+            doc.text("• Fluidez en español (nativo), inglés (C1/C2) y francés (A2)", 25, yPos + 7);
+            doc.text("• Competencia cultural para atender clientela de diversos países", 25, yPos + 14);
+            doc.text("• Diplomacia y etiqueta en ambientes internacionales de lujo", 25, yPos + 21);
+            yPos += 35;
+            
+            // Competencias tecnológicas aplicadas
+            doc.setFont("helvetica", "bold");
+            doc.text("Competencias Tecnológicas Aplicadas al Sector:", 20, yPos);
+            doc.setFont("helvetica", "normal");
+            doc.text("• Sistemas de gestión hotelera y plataformas de reservas premium", 25, yPos + 7);
+            doc.text("• Herramientas digitales para coordinación y seguimiento de servicios", 25, yPos + 14);
+            doc.text("• Competencias en comunicación digital y redes sociales corporativas", 25, yPos + 21);
+            yPos += 40;
+            
+            // Formación relevante
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(133, 146, 158);
+            doc.text("FORMACIÓN Y DESARROLLO PROFESIONAL", 20, yPos);
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            
+            yPos += 20;
+            doc.text("• Comunicación Internacional - CEFO (2021-2025)", 20, yPos);
+            doc.text("  Especialización en inglés empresarial C1/C2 y comunicación intercultural", 25, yPos + 7);
+            doc.text("• Desarrollo de Software - ITLA (2024-Actualidad)", 20, yPos + 20);
+            doc.text("  Aplicación de tecnología para optimización de procesos de servicio", 25, yPos + 27);
+            doc.text("• Francés Conversacional - (2025-Actualidad)", 20, yPos + 40);
+            doc.text("  Competencias lingüísticas para mercado francófono de lujo", 25, yPos + 47);
+            
+            doc.save("Carlos_Castillo_CV_Luxury_Service_Excellence.pdf");
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('skills').classList.contains('active')) {
+                setTimeout(animateSkillBars, 500);
+            }
+        });
+    </script>
+</body>
+</html>
